@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import AllCoursesOne from "@/components/courses/AllCoursesOne.astro";
+import FeatureTwo from "@/components/features/FeatureTwo.astro";
+import SubscribeOne from "@/components/ctas/SubscribeOne.astro";
 import { AstroSeo } from "@astrolib/seo";
 ---
 
@@ -40,4 +43,8 @@ Use AstroSeo in all the pages you want different Seo than the index page
     cardType: "summary_large_image",
   }}
 />
-<BaseLayout />
+<BaseLayout>
+  <AllCoursesOne />
+  <FeatureTwo />
+  <SubscribeOne />
+</BaseLayout>

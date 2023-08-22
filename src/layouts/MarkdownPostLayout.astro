@@ -39,23 +39,49 @@ import { AstroSeo } from "@astrolib/seo";
   }}
 />
 <BaseLayout>
-  <div
-    class="mx-auto hover:prose-a:text-black prose prose-a:text-accent-500 prose-blockquote:border-l-black prose-blockquote:text-gray-500 prose-code:text-black prose-headings:font-bold prose-headings:text-black prose-headings:tracking-tighter prose-li:marker:text-accent-500 text-gray-500 py-24 prose-pre:border">
-    <p>{frontmatter.pubDate.toString().slice(0, 10)}</p>
+  <section>
+    <div
+      class="relative px-8 py-12 mx-auto md:px-12 lg:px-32 max-w-7xl lg:py-24">
+      <div class="bg-green-100 p-8 lg:p-20 text-center rounded-3xl">
+        <div class="flex flex-col lg:flex-row justify-between w-full gap-12">
+          <div>
+            <div class="sm:inline-flex space-x-1 w-full justify-center">
+              <p
+                class="inline-flex items-center rounded-full bg-green-50 px-2 py-1 text-xs font-medium text-green-700 gap-3">
+                Written by: {frontmatter.author}
+                <span aria-hidden="true">·</span>
+                <time datetime={frontmatter.pubDate}
+                  >{frontmatter.pubDate.toString().slice(0, 10)}</time
+                >
+              </p>
+            </div>
+            <p
+              class="text-3xl mt-12 font-semibold font-display text-blue-950 lg:text-8xl">
+              {frontmatter.title}
+            </p>
 
-    <p>{frontmatter.title}</p>
-    <p><em>{frontmatter.description}</em></p>
-    <p>Written by: {frontmatter.author}</p>
-    <div class="flex flex-wrap gap-3 mt-12">
-      {
-        frontmatter.tags.map((tag) => (
-          <span class="inline-flex items-center text-sm font-light text-black dark:text-white  underline hover:text-accent-300">
-            <a href={`/tags/${tag}`}>{tag}</a>
-          </span>
-        ))
-      }
+            <p class="text-sm mt-2 text-slate-500 max-w-xl mx-auto">
+              <em>{frontmatter.description}</em>
+            </p>
+
+            <ul class="flex flex-wrap gap-2 mt-4 justify-center" role="list">
+              {
+                frontmatter.tags.map((tag) => (
+                  <a href={`/tags/${tag}`}>
+                    <li class=" inline-flex items-center rounded-full bg-green-50 px-2 py-1 text-xs font-medium text-green-700">
+                      {tag}
+                    </li>
+                  </a>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="prose-styles max-w-3xl mx-auto mt-12">
+        <slot />
+      </div>
     </div>
-    <img src={frontmatter.image.url} alt={frontmatter.image.alt} />
-    <slot />
-  </div>
+  </section>
 </BaseLayout>
