@@ -17,7 +17,7 @@ h1, h2, h3, h4, h5, h6, p, a, strong, em, span {
   --astro-code-token-keyword:#b7749f;
   --astro-code-token-parameter: #ffffff;
   --astro-code-token-function: #7267e7;
-  --astro-code-token-string-expression: #d39b3f;
+  --astro-code-token-string-expression: #FF9F00;
   --astro-code-token-punctuation: #d7b1cb;
   --astro-code-token-link: #79a371;
 }
