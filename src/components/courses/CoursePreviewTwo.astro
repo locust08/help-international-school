@@ -1,5 +1,7 @@
 ---
-import { courses } from "../../data/courses.json";
+import { getCollection } from "astro:content";
+const allPosts = await getCollection("courses");
+import EntriesTwo from "./EntriesTwo.astro";
 ---
 
 <section>
@@ -29,7 +31,11 @@ import { courses } from "../../data/courses.json";
             fill="none"
             stroke-linecap="round"
             stroke-linejoin="round">
-            <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+            <path
+              stroke="none"
+              d="M0 0h24v24H0z"
+              fill="none"
+            ></path>
             <path d="M11 9l3 3l-3 3"></path>
             <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0z"></path>
           </svg></a
@@ -40,37 +46,14 @@ import { courses } from "../../data/courses.json";
       class="grid grid-cols-1 relative md:grid-cols-2 mt-12 list-none gap-2 text-center"
       role="list">
       {
-        courses.slice(0, 2).map((template) => (
-          <>
-            <li class="bg-green-50      p-8 rounded-3xl  flex flex-col h-full justify-between">
-              <div>
-                <div class="flex flex-col items-center">
-                  <p class="text-blue-950 text-xl font-display lg:text-9xl">
-                    {template.pricing}
-                  </p>
-                  <div class=" mt-8">
-                    <p class="text-lg  font-display text-green-500 lg:text-3xl ">
-                      {template.title}
-                    </p>
-                  </div>
-                  <span class="inline-flex mt-2 items-center rounded-full bg-white px-2 py-1 text-xs font-medium text-green-500 ">
-                    {template.tag}
-                  </span>
-                </div>
-
-                <p class="mt-8 text-base text-green-900 lg:text-2xl">
-                  {template.description}
-                </p>
-              </div>
-              <div class="mt-12">
-                <a
-                  href={template.url}
-                  class="items-center inline-flex w-full focus:outline-disc bg-white duration-500 focus:ring-2 focus:ring-green-600 focus:ring-offset-2 font-medium lg:w-auto h-12 hover:bg-green-600 justify-center px-6 py-1 rounded-full  text-green-500 text-center text-sm  ">
-                  Enroll Now
-                </a>
-              </div>
-            </li>
-          </>
+        allPosts.slice(0,2 ).map((post) => (
+          <EntriesTwo
+            url={"/courses/" + post.slug}
+            courseTtitle={post.data.courseTitle}
+            intro={post.data.intro}
+            price={post.data.price}
+            level={post.data.level}
+          />
         ))
       }
     </ul>

@@ -1,3 +1,17 @@
+---
+const benefits = [
+  { text: "Online Creative Classes" },
+  { text: "Skill Expansion" },
+  { text: "Hands-On Learning" },
+  { text: "Flexible Learning" },
+  { text: "Personalized Experience" },
+  { text: "Discover New Talents" },
+  { text: "Curated Curriculum" },
+  { text: "Interactive Assignments" },
+  { text: "Creative Community" },
+];
+---
+
 <section class="relative overflow-hidden">
   <div
     class="px-8 py-12 mx-auto md:px-12 lg:px-32 max-w-7xl lg:py-12 items-center lg:flex">
@@ -11,33 +25,13 @@
       </p>
       <ul
         class="list-none text-slate-500 space-y-2 mt-10 text-sm grid grid-cols-1 md:grid-cols-2">
-        <li class="inline-flex items-center gap-2">
-          <span class="text-green-500">⏤</span> Online Creative Classes
-        </li>
-        <li class="inline-flex items-center gap-2">
-          <span class="text-green-500">⏤</span> Skill Expansion
-        </li>
-        <li class="inline-flex items-center gap-2">
-          <span class="text-green-500">⏤</span> Hands-On Learning
-        </li>
-        <li class="inline-flex items-center gap-2">
-          <span class="text-green-500">⏤</span> Flexible Learning
-        </li>
-        <li class="inline-flex items-center gap-2">
-          <span class="text-green-500">⏤</span> Personalized Experience
-        </li>
-        <li class="inline-flex items-center gap-2">
-          <span class="text-green-500">⏤</span> Discover New Talents
-        </li>
-        <li class="inline-flex items-center gap-2">
-          <span class="text-green-500">⏤</span> Curated Curriculum
-        </li>
-        <li class="inline-flex items-center gap-2">
-          <span class="text-green-500">⏤</span> Interactive Assignments
-        </li>
-        <li class="inline-flex items-center gap-2">
-          <span class="text-green-500">⏤</span> Creative Community
-        </li>
+        {
+          benefits.map((benefit) => (
+            <li class="inline-flex items-center gap-2">
+              <span class="text-green-500">⏤</span> {benefit.text}
+            </li>
+          ))
+        }
       </ul>
       <p class="text-slate-500 mt-10 max-w-sm text-base">
         Our immersive creative courses offer you a hands-on experience that not

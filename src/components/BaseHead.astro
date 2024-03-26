@@ -12,6 +12,9 @@ const {
 } = Astro.props;
 const sanitizedTitle = title.toLowerCase().replaceAll(" ", "-");
 ---
+
+<meta charset="UTF-8" />
+
 <Metas
   title={title}
   description={description.substring(0, 100)}
@@ -22,11 +25,17 @@ const sanitizedTitle = title.toLowerCase().replaceAll(" ", "-");
   author={author}
   twitterImage={twitterImage}
 />
-<Favicons/>
+<Favicons />
 
 <!-- HTML in your document's head -->
-<link rel="preconnect" href="https://rsms.me/" />
-<link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+<link
+  rel="preconnect"
+  href="https://rsms.me/"
+/>
+<link
+  rel="stylesheet"
+  href="https://rsms.me/inter/inter.css"
+/>
 <link
   href="https://api.fontshare.com/v2/css?f[]=outfit@1&display=swap"
   rel="stylesheet"
@@ -38,9 +47,14 @@ const sanitizedTitle = title.toLowerCase().replaceAll(" ", "-");
 />
 
 <!---- Alpine integrations -->
-<script defer src="https://unpkg.com/@alpinejs/focus@3.10.3/dist/cdn.min.js"
+<script
+  defer
+  src="https://unpkg.com/@alpinejs/focus@3.10.3/dist/cdn.min.js"
 ></script>
-<script defer src="https://unpkg.com/alpinejs@3.10.5/dist/cdn.min.js"></script>
+<script
+  defer
+  src="https://unpkg.com/alpinejs@3.10.5/dist/cdn.min.js"
+></script>
 <!---- Smoothscroll -->
 <script
   defer

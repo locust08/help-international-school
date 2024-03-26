@@ -10,7 +10,7 @@ h1, h2, h3, h4, h5, h6, p, a, strong, em, span {
 
 :root {
   --astro-code-color-text: #231c47  ;
-  --astro-code-color-background: #f8fafc;
+  --astro-code-color-background: #fafafa;
   --astro-code-token-constant: #888888;
   --astro-code-token-string: #79a371;
   --astro-code-token-comment: #333333;

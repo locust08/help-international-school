@@ -201,13 +201,13 @@ import Video from "./Video.astro";
                           </video>
                           <div x-show="videoPlayerReady" class="absolute inset-0 w-full h-full">
                             <div x-ref="videoBackground" @click="togglePlay()" class="absolute inset-0 z-30 flex items-center justify-center w-full h-full bg-opacity-0 cursor-pointer bg-white group">
-                              <div x-show="playing" x-transition:enter="transition ease-out duration-1000" x-transition:enter-start="scale-50 opacity-100" x-transition:enter-end="scale-100 opacity-0" class="absolute z-20 flex items-center justify-center w-24 h-24 rounded-full opacity-0 bg-gradient-to-b from-slate-500 hover:to-slate-700 to-slate-600 bg-opacity-20" x-cloak>
+                              <div x-show="playing" x-transition:enter="transition ease-out duration-1000" x-transition:enter-start="scale-50 opacity-100" x-transition:enter-end="scale-100 opacity-0" class="absolute z-20 flex items-center justify-center size-24 rounded-full opacity-0 bg-gradient-to-b from-slate-500 hover:to-slate-700 to-slate-600 bg-opacity-20" x-cloak>
                                 <svg xmlns="http://www.w3.org/2000/svg" class="text-blue-950 icon icon-tabler icon-tabler-player-play-filled" width="20" height="20" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
                                   <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
                                   <path d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z" stroke-width="0" fill="currentColor"></path>
                                 </svg>
                               </div>
-                              <div x-show="!playing && !ended" x-transition:enter="transition ease-out duration-1000" x-transition:enter-start="scale-50 opacity-100" x-transition:enter-end="scale-100 opacity-0" class="absolute z-20 flex items-center justify-center w-24 h-24 rounded-full opacity-0 bg-gradient-to-b from-slate-500 hover:to-slate-700 to-slate-600 bg-opacity-20" x-cloak>
+                              <div x-show="!playing && !ended" x-transition:enter="transition ease-out duration-1000" x-transition:enter-start="scale-50 opacity-100" x-transition:enter-end="scale-100 opacity-0" class="absolute z-20 flex items-center justify-center size-24 rounded-full opacity-0 bg-gradient-to-b from-slate-500 hover:to-slate-700 to-slate-600 bg-opacity-20" x-cloak>
                                 <svg xmlns="http://www.w3.org/2000/svg" class="text-blue-950 icon icon-tabler icon-tabler-player-play-filled" width="20" height="20" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
                                   <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
                                   <path d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z" stroke-width="0" fill="currentColor"></path>

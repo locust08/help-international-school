@@ -17,55 +17,66 @@
           </div>
         </div>
         <form>
-          <input autocomplete="false" name="hidden" style="display: none" />
-          <input name="_redirect" type="hidden" value="#" />
           <div class="mt-4 space-y-6">
             <div>
               <label
+                for="name"
                 class="block mb-3 text-sm font-medium text-blue-950"
-                name="name">First name</label
+                >First name</label
               >
               <input
-                class="block w-full h-10 px-4 py-3 text-blue-950 bg-slate-100 border rounded-lg appearance-none border-none placeholder-slate-400 focus:bg-slate-50 focus:outline-none focus:ring-green-500 sm:text-sm"
+              required
+                id="name"
+                name="name"
                 placeholder="Your name"
+                class="block w-full h-10 px-4 py-3 text-blue-950 bg-slate-100 border rounded-lg appearance-none border-none placeholder-slate-400 focus:bg-slate-50 focus:outline-none focus:ring-green-500 sm:text-sm"
               />
             </div>
             <div class="col-span-full">
               <label
+                for="company"
                 class="block mb-3 text-sm font-medium text-blue-950"
-                name="company"
                 >What is the name of your company / organisation?</label
               >
               <input
-                class="block w-full h-10 px-4 py-3 text-blue-950 bg-slate-100 border rounded-lg appearance-none border-none placeholder-slate-400 focus:bg-slate-50 focus:outline-none focus:ring-green-500 sm:text-sm"
+              required
+                id="company"
+                name="company"
                 placeholder="Company name"
+                class="block w-full h-10 px-4 py-3 text-blue-950 bg-slate-100 border rounded-lg appearance-none border-none placeholder-slate-400 focus:bg-slate-50 focus:outline-none focus:ring-green-500 sm:text-sm"
               />
             </div>
             <div class="col-span-full">
               <label
+                for="email"
                 class="block mb-3 text-sm font-medium text-blue-950"
-                name="email">How shall we contact you?</label
+                >How shall we contact you?</label
               >
               <input
-                class="block w-full h-10 px-4 py-3 text-blue-950 bg-slate-100 border rounded-lg appearance-none border-none placeholder-slate-400 focus:bg-slate-50 focus:outline-none focus:ring-green-500 sm:text-sm"
-                placeholder="email@example.com"
-                autocomplete="off"
+              required
+                id="email"
                 type="email"
+                name="email"
+                autocomplete="off"
+                placeholder="email@example.com"
+                class="block w-full h-10 px-4 py-3 text-blue-950 bg-slate-100 border rounded-lg appearance-none border-none placeholder-slate-400 focus:bg-slate-50 focus:outline-none focus:ring-green-500 sm:text-sm"
               />
             </div>
             <div>
               <label
+                for="message"
                 class="block mb-3 text-sm font-medium text-blue-950"
-                name="message">Project details</label
+                >Project details</label
               >
-              <div class="mt-1">
-                <textarea
-                  class="block w-full px-4 py-3 text-blue-950 bg-slate-100 border rounded-lg appearance-none border-none placeholder-slate-400 focus:bg-slate-50 focus:outline-none focus:ring-green-500 sm:text-sm"
-                  placeholder="What are you working on?"
-                  rows="4"></textarea>
-              </div>
+              <textarea
+              required
+              rows="4"
+                id="message"
+                name="message"
+                placeholder="What are you working on?"
+                class="block w-full px-4 py-3 text-blue-950 bg-slate-100 border rounded-lg appearance-none border-none placeholder-slate-400 focus:bg-slate-50 focus:outline-none focus:ring-green-500 sm:text-sm"
+              ></textarea>
             </div>
-
             <div class="col-span-full">
               <button
                 class="items-center inline-flex w-full focus:outline-disc bg-green-500 duration-500 focus:ring-2 focus:ring-green-600 focus:ring-offset-2 font-medium h-12 hover:bg-green-600 justify-center px-6 py-1 rounded-full text-white text-center text-sm"

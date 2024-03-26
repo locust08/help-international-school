@@ -1,3 +1,59 @@
+---
+const learningFeatures = [
+  {
+    title: "Expert Instructors",
+    description:
+      "Learn from expert instructors who bring years of industry experience and knowledge to guide you on your learning journey.",
+  },
+  {
+    title: "Collaborative Learning",
+    description:
+      "Engage in a vibrant community of learners, where you can exchange ideas, share insights, and collaborate on projects to enhance your understanding.",
+  },
+  {
+    title: "Innovative Curriculum",
+    description:
+      "Immerse yourself in a thoughtfully designed curriculum that goes beyond traditional approaches, integrating cutting-edge methodologies and current industry trends.",
+  },
+  {
+    title: "Interdisciplinary Insights",
+    description:
+      "Gain insights from instructors with diverse backgrounds, offering a multidisciplinary perspective that enriches your understanding of the subject.",
+  },
+  {
+    title: "Personalized Feedback",
+    description:
+      "Receive personalized feedback from instructors who understand your unique strengths and areas for improvement, helping you refine your skills.",
+  },
+  // Note: There's a repeated title here; ensure titles and descriptions are unique or adjust as necessary.
+  {
+    title: "Networking Opportunities",
+    description:
+      "Connect with peers, mentors, and industry professionals, expanding your network and opening doors to potential opportunities.",
+  },
+  {
+    title: "Project-Based Learning",
+    description:
+      "Work on real-world projects that challenge you to apply theoretical concepts to practical scenarios, deepening your grasp of the subject matter.",
+  },
+  {
+    title: "Hands-On Workshops",
+    description:
+      "Participate in hands-on workshops that simulate real industry scenarios, preparing you for the challenges you might face in your creative pursuits.",
+  },
+  {
+    title: "Guest Speakers",
+    description:
+      "Benefit from the wisdom of guest speakers, who bring fresh perspectives and insights from their own successful careers to inspire and educate.",
+  },
+  {
+    title: "Creative Exploration",
+    description:
+      "Explore techniques to nurture and stimulate your creativity, breaking through creative blocks and fostering a constant flow of innovative ideas.",
+  },
+];
+---
+
 <section>
   <div class="px-8 py-12 mx-auto md:px-12 lg:px-32 max-w-7xl lg:py-24">
     <div class="max-w-3xl mx-auto">
@@ -14,61 +70,14 @@
         <div class="max-w-3xl mx-auto mt-12">
           <ul
             class="prose-styles list-disc grid grid-cols-1 lg:grid-cols-2 gap-x-12">
-            <li>
-              <strong class="font-display">Expert Instructors</strong>
-              Learn from expert instructors who bring years of industry experience
-              and knowledge to guide you on your learning journey.
-            </li>
-            <li>
-              <strong class="font-display">Collaborative Learning</strong>
-              Engage in a vibrant community of learners, where you can exchange ideas,
-              share insights, and collaborate on projects to enhance your understanding.
-            </li>
-            <li>
-              <strong class="font-display">Innovative Curriculum</strong>
-              Immerse yourself in a thoughtfully designed curriculum that goes beyond
-              traditional approaches, integrating cutting-edge methodologies and
-              current industry trends.
-            </li>
-            <li>
-              <strong class="font-display">Interdisciplinary Insights</strong>
-              Gain insights from instructors with diverse backgrounds, offering a
-              multidisciplinary perspective that enriches your understanding of the
-              subject.
-            </li>
-            <li>
-              <strong class="font-display">Personalized Feedback</strong>
-              Receive personalized feedback from instructors who understand your
-              unique strengths and areas for improvement, helping you refine your
-              skills.
-            </li>
-            <li>
-              <strong class="font-display">Personalized Feedback</strong>
-              Connect with peers, mentors, and industry professionals, expanding
-              your network and opening doors to potential opportunities.
-            </li>
-            <li>
-              <strong class="font-display">Networking Opportunities</strong>
-              Work on real-world projects that challenge you to apply theoretical
-              concepts to practical scenarios, deepening your grasp of the subject
-              matter.
-            </li>
-            <li>
-              <strong class="font-display">Project-Based Learning</strong>
-              Participate in hands-on workshops that simulate real industry scenarios,
-              preparing you for the challenges you might face in your creative pursuits.
-            </li>
-            <li>
-              <strong class="font-display">Hands-On Workshops</strong>
-              Benefit from the wisdom of guest speakers, who bring fresh perspectives
-              and insights from their own successful careers to inspire and educate.
-            </li>
-            <li>
-              <strong class="font-display">Guest Speakers</strong>
-              Explore techniques to nurture and stimulate your creativity, breaking
-              through creative blocks and fostering a constant flow of innovative
-              ideas.
-            </li>
+            {
+              learningFeatures.map((feature) => (
+                <li>
+                  <strong class="font-display">{feature.title}</strong>
+                  {feature.description}
+                </li>
+              ))
+            }
           </ul>
         </div>
       </div>
@@ -87,7 +96,11 @@
             fill="none"
             stroke-linecap="round"
             stroke-linejoin="round">
-            <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+            <path
+              stroke="none"
+              d="M0 0h24v24H0z"
+              fill="none"
+            ></path>
             <path d="M11 9l3 3l-3 3"></path>
             <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0z"></path>
           </svg></a
