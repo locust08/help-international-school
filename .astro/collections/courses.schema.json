@@ -1,0 +1,78 @@
+{
+  "$ref": "#/definitions/courses",
+  "definitions": {
+    "courses": {
+      "type": "object",
+      "properties": {
+        "courseTitle": {
+          "type": "string"
+        },
+        "teacher": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "price": {
+          "type": "string"
+        },
+        "intro": {
+          "type": "string"
+        },
+        "level": {
+          "type": "string"
+        },
+        "duration": {
+          "type": "string"
+        },
+        "videos": {
+          "type": "string"
+        },
+        "files": {
+          "type": "string"
+        },
+        "purchaseLink": {
+          "type": "string"
+        },
+        "enrollLink": {
+          "type": "string"
+        },
+        "avatar": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string"
+            },
+            "alt": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "url",
+            "alt"
+          ],
+          "additionalProperties": false
+        },
+        "$schema": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "courseTitle",
+        "teacher",
+        "role",
+        "price",
+        "intro",
+        "level",
+        "duration",
+        "videos",
+        "files",
+        "purchaseLink",
+        "enrollLink",
+        "avatar"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

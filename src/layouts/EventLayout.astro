@@ -6,16 +6,19 @@ const { frontmatter } = Astro.props;
 <BaseLayout>
   <section>
     <div
-      class="relative px-8 py-12 mx-auto md:px-12 lg:px-32 max-w-7xl lg:py-24">
+      class="relative px-8 py-12 mx-auto md:px-12 lg:px-32 max-w-7xl lg:py-24"
+    >
       <div class="max-w-3xl lg:text-center mx-auto">
         <span>
           <span
-            class="inline-flex items-center rounded-full bg-blue-50 px-2 py-1 text-xs font-medium text-blue-800 ring-1 ring-inset ring-blue-600/20">
+            class="inline-flex items-center rounded-full bg-blue-50 px-2 py-1 text-xs font-medium text-blue-800 ring-1 ring-inset ring-blue-600/20"
+          >
             {frontmatter.MeetingDate} - {frontmatter.location}
           </span>
         </span>
         <p
-          class="text-4xl font-semibold font-display text-blue-950 sm:text-6xl mt-8">
+          class="text-4xl font-semibold font-display text-blue-950 sm:text-6xl mt-8"
+        >
           {frontmatter.title}
         </p>
         <p class="max-w-2xl mt-4 text-slate-500 lg:mx-auto text-balance">
@@ -166,7 +169,8 @@ const { frontmatter } = Astro.props;
         x-ref="videoContainer"
         @mouseleave="mouseleave=true"
         @mousemove="mousemoveVideo"
-        class="relative mt-12 h-full mx-auto overflow-hidden aspect-video rounded-xl max-w-xl">
+        class="relative mt-12 h-full mx-auto overflow-hidden aspect-video rounded-xl max-w-xl"
+      >
         <video
           x-ref="player"
           @loadedmetadata="metaDataLoaded"
@@ -175,34 +179,26 @@ const { frontmatter } = Astro.props;
           preload="metadata"
           :poster="poster"
           class="relative z-10 object-cover w-full h-full bg-white"
-          crossorigin="anonymous">
-          <source
-            :src="sources.mp4"
-            type="video/mp4"
-          />
-          <source
-            :src="sources.webm"
-            type="video/webm"
-          />
-          <source
-            :src="sources.ogg"
-            type="video/ogg"
-          />
+          crossorigin="anonymous"
+        >
+          <source :src="sources.mp4" type="video/mp4" />
+          <source :src="sources.webm" type="video/webm" />
+          <source :src="sources.ogg" type="video/ogg" />
         </video>
-        <div
-          x-show="videoPlayerReady"
-          class="absolute inset-0 w-full h-full">
+        <div x-show="videoPlayerReady" class="absolute inset-0 w-full h-full">
           <div
             x-ref="videoBackground"
             @click="togglePlay()"
-            class="absolute inset-0 z-30 flex items-center justify-center w-full h-full bg-white bg-opacity-0 cursor-pointer group">
+            class="absolute inset-0 z-30 flex items-center justify-center w-full h-full bg-white bg-opacity-0 cursor-pointer group"
+          >
             <div
               x-show="playing"
               x-transition:enter="transition ease-out duration-1000"
               x-transition:enter-start="scale-50 opacity-100"
               x-transition:enter-end="scale-100 opacity-0"
               class="absolute z-20 flex items-center justify-center size-24 rounded-full opacity-0 bg-white hover:bg-green-500 bg-opacity-20"
-              x-cloak>
+              x-cloak
+            >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 class="text-blue-950 icon icon-tabler icon-tabler-player-play-filled"
@@ -213,17 +209,13 @@ const { frontmatter } = Astro.props;
                 stroke="currentColor"
                 fill="none"
                 stroke-linecap="round"
-                stroke-linejoin="round">
-                <path
-                  stroke="none"
-                  d="M0 0h24v24H0z"
-                  fill="none"
-                ></path>
+                stroke-linejoin="round"
+              >
+                <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
                 <path
                   d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z"
                   stroke-width="0"
-                  fill="currentColor"
-                ></path>
+                  fill="currentColor"></path>
               </svg>
             </div>
             <div
@@ -232,7 +224,8 @@ const { frontmatter } = Astro.props;
               x-transition:enter-start="scale-50 opacity-100"
               x-transition:enter-end="scale-100 opacity-0"
               class="absolute z-20 flex items-center justify-center size-24 rounded-full opacity-0 bg-white hover:bg-green-500 bg-opacity-20"
-              x-cloak>
+              x-cloak
+            >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 class="text-blue-950 icon icon-tabler icon-tabler-player-play-filled"
@@ -243,21 +236,18 @@ const { frontmatter } = Astro.props;
                 stroke="currentColor"
                 fill="none"
                 stroke-linecap="round"
-                stroke-linejoin="round">
-                <path
-                  stroke="none"
-                  d="M0 0h24v24H0z"
-                  fill="none"
-                ></path>
+                stroke-linejoin="round"
+              >
+                <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
                 <path
                   d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z"
                   stroke-width="0"
-                  fill="currentColor"
-                ></path>
+                  fill="currentColor"></path>
               </svg>
             </div>
             <div
-              class="absolute z-10 duration-300 ease-out group-hover:scale-110">
+              class="absolute z-10 duration-300 ease-out group-hover:scale-110"
+            >
               <button
                 x-show="!playing"
                 x-transition:enter="transition ease-in delay-200 duration-300"
@@ -267,7 +257,8 @@ const { frontmatter } = Astro.props;
                 x-transition:leave-start="opacity-100"
                 x-transition:leave-end="opacity-0"
                 class="flex items-center justify-center w-12 h-12 text-blue-950 duration-150 ease-out rounded-full cursor-pointer bg-white hover:bg-green-500 bg-opacity-80"
-                type="button">
+                type="button"
+              >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   class="icon icon-tabler icon-tabler-player-play-filled"
@@ -278,17 +269,13 @@ const { frontmatter } = Astro.props;
                   stroke="currentColor"
                   fill="none"
                   stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <path
-                    stroke="none"
-                    d="M0 0h24v24H0z"
-                    fill="none"
-                  ></path>
+                  stroke-linejoin="round"
+                >
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
                   <path
                     d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z"
                     stroke-width="0"
-                    fill="currentColor"
-                  ></path>
+                    fill="currentColor"></path>
                 </svg>
               </button>
             </div>
@@ -302,7 +289,8 @@ const { frontmatter } = Astro.props;
             x-transition:leave-start="translate-y-0"
             x-transition:leave-end="-translate-y-full"
             class="absolute top-0 left-0 z-20 w-full h-1/4 opacity-20 bg-gradient-to-b from-slate-900 to-transparent"
-            x-cloak>
+            x-cloak
+          >
           </div>
           <div
             x-show="controls"
@@ -313,7 +301,8 @@ const { frontmatter } = Astro.props;
             x-transition:leave-start="translate-y-0"
             x-transition:leave-end="translate-y-full"
             class="absolute bottom-0 left-0 z-20 w-full h-1/4 opacity-20 bg-gradient-to-b from-transparent to-black"
-            x-cloak>
+            x-cloak
+          >
           </div>
           <div
             x-show="controls"
@@ -325,20 +314,23 @@ const { frontmatter } = Astro.props;
             x-transition:leave-start="translate-y-0"
             x-transition:leave-end="-translate-y-full"
             class="absolute top-0 left-0 z-40 flex items-center w-full h-12 text-blue-950"
-            x-cloak>
+            x-cloak
+          >
             <div class="absolute right-0 top-0 mr-0.5 mt-0.5 flex items-center">
               <div class="flex items-center h-auto group">
                 <button
                   @click="toggleMute()"
                   type="button"
-                  class="flex items-center justify-center w-6 h-auto duration-150 ease-out opacity-80 hover:opacity-100">
+                  class="flex items-center justify-center w-6 h-auto duration-150 ease-out opacity-80 hover:opacity-100"
+                >
                   <svg
                     x-show="!muted"
                     class="w-[18px] h-[18px]"
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 24 24"
                     fill="currentColor"
-                    x-cloak>
+                    x-cloak
+                  >
                     <path
                       d="M13.5 4.06c0-1.336-1.616-2.005-2.56-1.06l-4.5 4.5H4.508c-1.141 0-2.318.664-2.66 1.905A9.76 9.76 0 001.5 12c0 .898.121 1.768.35 2.595.341 1.24 1.518 1.905 2.659 1.905h1.93l4.5 4.5c.945.945 2.561.276 2.561-1.06V4.06zM18.584 5.106a.75.75 0 011.06 0c3.808 3.807 3.808 9.98 0 13.788a.75.75 0 11-1.06-1.06 8.25 8.25 0 000-11.668.75.75 0 010-1.06z"
                     ></path>
@@ -352,14 +344,16 @@ const { frontmatter } = Astro.props;
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 24 24"
                     fill="currentColor"
-                    x-cloak>
+                    x-cloak
+                  >
                     <path
                       d="M13.5 4.06c0-1.336-1.616-2.005-2.56-1.06l-4.5 4.5H4.508c-1.141 0-2.318.664-2.66 1.905A9.76 9.76 0 001.5 12c0 .898.121 1.768.35 2.595.341 1.24 1.518 1.905 2.659 1.905h1.93l4.5 4.5c.945.945 2.561.276 2.561-1.06V4.06zM17.78 9.22a.75.75 0 10-1.06 1.06L18.44 12l-1.72 1.72a.75.75 0 001.06 1.06l1.72-1.72 1.72 1.72a.75.75 0 101.06-1.06L20.56 12l1.72-1.72a.75.75 0 00-1.06-1.06l-1.72 1.72-1.72-1.72z"
                     ></path>
                   </svg>
                 </button>
                 <div
-                  class="relative h-1.5 w-0 mx-0 group-hover:mx-1 rounded-full group-hover:w-12 invisible group-hover:visible ease-out duration-300">
+                  class="relative h-1.5 w-0 mx-0 group-hover:mx-1 rounded-full group-hover:w-12 invisible group-hover:visible ease-out duration-300"
+                >
                   <input
                     x-ref="volume"
                     @input="updateVolume(event)"
@@ -376,18 +370,19 @@ const { frontmatter } = Astro.props;
                 x-ref="fullscreenButton"
                 @click="handleFullscreen"
                 class="flex items-center justify-center w-10 h-10 duration-150 ease-out scale-90 opacity-80 hover:opacity-100 hover:scale-100"
-                type="button">
+                type="button"
+              >
                 <svg
                   class="w-5 h-5"
                   viewBox="0 0 24 24"
                   fill="none"
-                  xmlns="http://www.w3.org/2000/svg">
+                  xmlns="http://www.w3.org/2000/svg"
+                >
                   <path
                     fill-rule="evenodd"
                     clip-rule="evenodd"
                     d="M6.72685 5C5.77328 5 5 5.77318 5 6.72727V9C5 9.55228 4.55228 10 4 10C3.44772 10 3 9.55228 3 9V6.72727C3 4.6689 4.66842 3 6.72685 3H9C9.55228 3 10 3.44772 10 4C10 4.55228 9.55228 5 9 5H6.72685ZM14 4C14 3.44772 14.4477 3 15 3H17.2727C19.3312 3 21 4.66876 21 6.72727V9C21 9.55228 20.5523 10 20 10C19.4477 10 19 9.55228 19 9V6.72727C19 5.77333 18.2267 5 17.2727 5H15C14.4477 5 14 4.55228 14 4ZM4 14C4.55228 14 5 14.4477 5 15V17.2727C5 18.2268 5.77328 19 6.72685 19H9C9.55228 19 10 19.4477 10 20C10 20.5523 9.55228 21 9 21H6.72685C4.66842 21 3 19.3311 3 17.2727V15C3 14.4477 3.44772 14 4 14ZM20 14C20.5523 14 21 14.4477 21 15V17.2727C21 19.3312 19.3312 21 17.2727 21H15C14.4477 21 14 20.5523 14 20C14 19.4477 14.4477 19 15 19H17.2727C18.2267 19 19 18.2267 19 17.2727V15C19 14.4477 19.4477 14 20 14Z"
-                    fill="currentColor"
-                  ></path>
+                    fill="currentColor"></path>
                 </svg>
               </button>
             </div>
@@ -402,7 +397,8 @@ const { frontmatter } = Astro.props;
             x-transition:leave-start="translate-y-0"
             x-transition:leave-end="translate-y-full"
             class="absolute bottom-0 left-0 z-40 w-full h-12"
-            x-cloak>
+            x-cloak
+          >
             <div class="absolute bottom-0 z-30 w-full px-2.5 -translate-y-8">
               <div class="relative w-full h-1 rounded-full">
                 <input
@@ -419,19 +415,16 @@ const { frontmatter } = Astro.props;
               </div>
             </div>
             <div
-              class="absolute bottom-0 left-0 z-20 flex items-center w-full h-8 text-blue-950">
+              class="absolute bottom-0 left-0 z-20 flex items-center w-full h-8 text-blue-950"
+            >
               <div
                 x-show="showTime"
                 class="flex items-center justify-between w-full mx-3 text-xs opacity-80 hover:opacity-100"
-                x-cloak>
-                <time
-                  x-ref="timeElapsed"
-                  x-text="timeElapsedString"
-                  >00:00</time
+                x-cloak
+              >
+                <time x-ref="timeElapsed" x-text="timeElapsedString">00:00</time
                 >
-                <time
-                  x-ref="timeDuration"
-                  x-text="timeDurationString"
+                <time x-ref="timeDuration" x-text="timeDurationString"
                   >00:00</time
                 >
               </div>
@@ -443,7 +436,7 @@ const { frontmatter } = Astro.props;
       <div class="mt-12 lg:mt-24 max-w-3xl mx-auto">
         <h2 class="font-display text-8xl text-blue-950">About the event</h2>
         <div class="prose-styles">
-          <slot/>
+          <slot />
         </div>
       </div>
     </div>
