@@ -1,78 +1,120 @@
 ---
-import BaseLayout from "./BaseLayout.astro";
+// Assets
+import { Image } from "astro:assets";
+// Fundations
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+// Components
+import CourseEntry from "@/components/courses/CourseEntry.astro";
+// Load all posts
+import { getCollection } from "astro:content";
+// Content
+const allCourses = await getCollection("courses");
+// Get the team slug from the URL
+const teacherSlug = Astro.url.pathname.split("/").filter(Boolean).pop();
+// Filter posts by this team (based on slug)
+const relatedCourses = allCourses.filter(
+  (post) => post.data.teacher === teacherSlug
+);
+
 const { frontmatter } = Astro.props;
 ---
 
 <BaseLayout>
   <section>
-    <div
-      class="relative px-8 py-12 mx-auto md:px-12 lg:px-32 max-w-7xl lg:py-24">
-      <div class="max-w-3xl mx-auto">
-        <div class="flex flex-row gap-3 items-center text-left mt-12">
+    <Wrapper variant="standard" class="pt-48 pb-24">
+      <div
+        class="p-8 grid gap-8 lg:gap-12 grid-cols-1 lg:grid-cols-2 bg-base-50"
+      >
+        <div class="flex flex-col justify-between h-full text-balance gap-8">
           <div>
-            <img
-              class="inline-block w-16 border h-16 rounded-full shrink-0"
-              src={frontmatter.avatar.url}
-              alt={frontmatter.avatar.alt}
-            />
-          </div>
-          <div>
-            <p class="text-sm font-display text-blue-950">
+            <Text
+              tag="h1"
+              variant="displaySM"
+              class="font-medium text-base-900"
+            >
               {frontmatter.name}
-            </p>
-            <p class="text-slate-600">{frontmatter.role}</p>
+            </Text>
+
+            <Text tag="p" variant="textBase" class="mt-2 text-base-500">
+              {frontmatter.role}
+            </Text>
+            <div class="mt-8 space-y-4">
+              {
+                frontmatter.bio.split("\n").map((paragraph) => (
+                  <Text tag="p" variant="textSM" class="text-base-500">
+                    {paragraph}
+                  </Text>
+                ))
+              }
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <a
+              href={frontmatter.socials.twitter}
+              class="text-xs text-base-500 hover:text-accent-500 duration-300"
+              aria-label="X"
+            >
+              Twitter
+            </a>
+            <a
+              href={frontmatter.socials.linkedin}
+              class="text-xs text-base-500 hover:text-accent-500 duration-300"
+              aria-label="LinkedIn"
+            >
+              Linkedin
+            </a>
+            <a
+              href={frontmatter.socials.email}
+              class="text-xs text-base-500 hover:text-accent-500 duration-300"
+              aria-label="Email"
+            >
+              Email
+            </a>
+            <a
+              href={frontmatter.socials.website}
+              class="text-xs text-base-500 hover:text-accent-500 duration-300"
+              aria-label="Website"
+            >
+              Website
+            </a>
           </div>
         </div>
-        <div class="prose-styles mx-auto mt-12">
-          <slot />
-        </div>
-        <div class="mt-12">
-          <p class="text-lg font-display text-blue-950 lg:text-xl">Skills</p>
-          <ul
-            class="list-none text-slate-500 gap-2 justify-center mt-4 grid grid-cols-1 md:grid-cols-2">
-            {
-              frontmatter.skills.map((skill) => (
-                <li class="inline-flex items-center gap-2">⏤ {skill}</li>
-              ))
-            }
-          </ul>
-        </div>
-        <div class="mt-12">
-          <p class="text-lg font-display text-blue-950 lg:text-xl">Courses</p>
-          <ul
-            class="grid grid-cols-1 mt-12 list-none md:grid-cols-2 gap-2 relative p-2 rounded-3xl bg-gradient-to-t from-white/20"
-            role="list">
-            {
-              frontmatter.courses.map((course) => (
-                <li class="bg-green-50 p-8 rounded-3xl flex flex-col text-center h-full justify-between">
-                  <div>
-                    <div class="flex flex-col items-center gap-4 w-full">
-                      <div class="flex flex-col items-center gap-4">
-                        <p class="text-blue-950 text-xl font-display">
-                          {course.price}
-                        </p>
-                        <p class="text-lg font-display text-green-500 lg:text-xl text-balance">
-                          {course.title}
-                        </p>
-                      </div>
-                      <p class="mt-4 text-sm text-green-900 text-balance">
-                        {course.description}
-                      </p>
-                    </div>
-                  </div>
-                  <div class="flex mt-4 justify-center">
-                    <a
-                      href={course.url}
-                      class="items-center inline-flex w-full focus:outline-disc bg-green-50 duration-200 focus:ring-2 focus:ring-green-60 focus:ring-offset-2 font-medium lg:w-auto h-8 hover:bg-green-100 justify-center px-6 py-1 rounded-full text-green-600  text-xs">
-                      Enroll Now &nbsp; →
-                    </a>
-                  </div>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
+        <Image
+          width={1000}
+          height={800}
+          alt={frontmatter.image.alt}
+          src={frontmatter.image.url}
+          class="object-cover object-center aspect-square"
+        />
       </div>
-    </div>
+    </Wrapper>
+  </section>
+  <section>
+    <Wrapper variant="standard" class="py-24">
+      <div>
+        {
+          relatedCourses.length > 0 && (
+            <div>
+              <Text
+                tag="h2"
+                variant="displaySM"
+                class="font-medium text-base-900 "
+              >
+                More courses from
+                <span class="capitalize">{teacherSlug.replace(/-/g, " ")}</span>
+              </Text>
+
+              <div class="mt-4  grid grid-cols-1 gap-1 md:grid-cols-2">
+                {relatedCourses.map((post) => (
+                  <CourseEntry post={post} />
+                ))}
+              </div>
+            </div>
+          )
+        }
+      </div>
+    </Wrapper>
   </section>
 </BaseLayout>

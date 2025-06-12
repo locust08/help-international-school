@@ -10,10 +10,13 @@
         "role": {
           "type": "string"
         },
-        "intro": {
+        "org": {
           "type": "string"
         },
-        "avatar": {
+        "bio": {
+          "type": "string"
+        },
+        "image": {
           "type": "object",
           "properties": {
             "url": {
@@ -29,38 +32,20 @@
           ],
           "additionalProperties": false
         },
-        "courses": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "title": {
-                "type": "string"
-              },
-              "price": {
-                "type": "string"
-              },
-              "description": {
-                "type": "string"
-              },
-              "url": {
-                "type": "string"
-              }
+        "socials": {
+          "type": "object",
+          "properties": {
+            "twitter": {
+              "type": "string"
             },
-            "required": [
-              "title",
-              "price",
-              "description",
-              "url"
-            ],
-            "additionalProperties": false
-          }
-        },
-        "skills": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
+            "linkedin": {
+              "type": "string"
+            },
+            "website": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
         },
         "$schema": {
           "type": "string"
@@ -69,10 +54,8 @@
       "required": [
         "name",
         "role",
-        "intro",
-        "avatar",
-        "courses",
-        "skills"
+        "bio",
+        "image"
       ],
       "additionalProperties": false
     }

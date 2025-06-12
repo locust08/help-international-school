@@ -4,40 +4,70 @@
     "courses": {
       "type": "object",
       "properties": {
-        "courseTitle": {
+        "title": {
           "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "pubDate": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "integer",
+              "format": "unix-time"
+            }
+          ]
         },
         "teacher": {
-          "type": "string"
-        },
-        "role": {
-          "type": "string"
-        },
-        "price": {
-          "type": "string"
-        },
-        "intro": {
-          "type": "string"
-        },
-        "level": {
           "type": "string"
         },
         "duration": {
           "type": "string"
         },
-        "videos": {
+        "videoUrl": {
           "type": "string"
         },
-        "files": {
-          "type": "string"
+        "price": {
+          "type": "number",
+          "minimum": 0
         },
-        "purchaseLink": {
-          "type": "string"
+        "skills": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         },
-        "enrollLink": {
-          "type": "string"
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "lessons": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "title",
+              "lessons"
+            ],
+            "additionalProperties": false
+          }
         },
-        "avatar": {
+        "image": {
           "type": "object",
           "properties": {
             "url": {
@@ -53,23 +83,39 @@
           ],
           "additionalProperties": false
         },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "isFeatured": {
+          "type": "boolean"
+        },
+        "isFree": {
+          "type": "boolean"
+        },
+        "isNew": {
+          "type": "boolean"
+        },
+        "isLocked": {
+          "type": "boolean"
+        },
         "$schema": {
           "type": "string"
         }
       },
       "required": [
-        "courseTitle",
+        "title",
+        "description",
+        "pubDate",
         "teacher",
-        "role",
-        "price",
-        "intro",
-        "level",
         "duration",
-        "videos",
-        "files",
-        "purchaseLink",
-        "enrollLink",
-        "avatar"
+        "videoUrl",
+        "price",
+        "skills",
+        "sections",
+        "image"
       ],
       "additionalProperties": false
     }

@@ -1,54 +1,127 @@
 ---
-import BaseLayout from "./BaseLayout.astro";
+// Assets
+import Kicker from "@/components/assets/Kicker.astro";
+import { Image } from "astro:assets";
+// Fundations
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+// Components
+import ShareButtons from "@/components/fundations/elements/ShareButtons.astro";
+import BlogEntry from "@/components/blog/BlogEntry.astro";
+// Content
 const { frontmatter } = Astro.props;
-
+import { getEntry } from "astro:content";
+const team = await getEntry("team", frontmatter.team);
+// Get all posts and filter by tag
+import { getCollection } from "astro:content";
+const allPosts = await getCollection("posts");
+const relatedPosts = allPosts.filter((post) =>
+  post.data.tags.some((tag) => frontmatter.tags.includes(tag))
+);
 ---
-
 
 <BaseLayout>
   <section>
-    <div
-      class="relative px-8 py-12 mx-auto md:px-12 lg:px-32 max-w-7xl lg:py-24">
-      <div class="bg-green-100 p-8 lg:p-20 text-center rounded-3xl">
-        <div class="flex flex-col lg:flex-row justify-between w-full gap-12">
-          <div>
-            <div class="sm:inline-flex space-x-1 w-full justify-center">
-              <p
-                class="inline-flex items-center rounded-full bg-green-50 px-2 py-1 text-xs font-medium text-green-700 gap-3">
-                Written by: {frontmatter.author}
-                <span aria-hidden="true">·</span>
-                <time datetime={frontmatter.pubDate}
-                  >{frontmatter.pubDate.toString().slice(0, 10)}</time
-                >
-              </p>
-            </div>
-            <p
-              class="text-3xl mt-12 font-semibold font-display text-blue-950 lg:text-8xl text-balance">
-              {frontmatter.title}
-            </p>
+    <Wrapper variant="standard" class="pt-48 pb-24">
+      <div
+        class="grid gap-4 lg:gap-8 grid-cols-1 lg:grid-cols-3 lg:items-start"
+      >
+        <div class="text-balance lg:col-span-2">
+          <Text tag="h1" variant="displaySM" class="font-medium text-base-900">
+            {frontmatter.title}
+          </Text>
+          <Text tag="p" variant="textSM" class="mt-2 text-base-500">
+            {frontmatter.description}
+          </Text>
+          <Image
+            width={1000}
+            height={800}
+            alt={frontmatter.image.alt}
+            src={frontmatter.image.url}
+            class="object-cover object-center w-full mt-4 border aspect-12/6 lg:col-span-2 border-base-200"
+          />
+          <Wrapper variant="prose" class="mt-4">
+            <slot />
+          </Wrapper>
+        </div>
 
-            <p class="text-sm mt-2 text-slate-500 max-w-xl mx-auto text-balance">
-              <em>{frontmatter.description}</em>
-            </p>
-
-            <ul class="flex flex-wrap gap-2 mt-4 justify-center" role="list">
+        <div class="w-ful lg:sticky lg:top-24">
+          <div class="p-6 bg-base-50">
+            <div>
               {
-                frontmatter.tags.map((tag) => (
-                  <a href={`/tags/${tag}`}>
-                    <li class=" inline-flex items-center rounded-full bg-green-50 px-2 py-1 text-xs font-medium text-green-700">
-                      {tag}
-                    </li>
-                  </a>
-                ))
+                team && (
+                  <Text tag="p" variant="textXS" class="text-base-500">
+                    <span class="">
+                      Written in
+                      <span class="font-medium  text-base-500">
+                        <time
+                          datetime={new Date(frontmatter.pubDate).toISOString()}
+                        >
+                          {new Date(frontmatter.pubDate).toLocaleDateString(
+                            "en-US",
+                            {
+                              year: "numeric",
+                              month: "long",
+                              day: "2-digit",
+                            }
+                          )}
+                        </time>
+                      </span>
+                    </span>
+                    <span class="">
+                      by
+                      <a href={`/team/${team.slug}`}>
+                        <span class="font-medium text-base-500 ">
+                          {team.data.name}
+                        </span>
+                      </a>
+                    </span>
+                    <span class="block">
+                      {team.data.role}
+                      in
+                      {frontmatter.tags.map((tag) => (
+                        <>
+                          <a href={`/blog/tags/${tag}`} class="capitalize ">
+                            {tag}
+                          </a>
+                        </>
+                      ))}
+                    </span>
+                  </Text>
+                )
               }
-            </ul>
+            </div>
+
+            <div class="relative flex flex-col pt-4 mt-4 gap-2">
+              <Text tag="p" variant="textXS" class="text-base-500">
+                Share this article:
+              </Text>
+              <ShareButtons description={frontmatter.description} />
+            </div>
           </div>
         </div>
       </div>
-
-      <div class="prose-styles max-w-2xl mx-auto mt-12">
-        <slot />
-      </div>
-    </div>
+    </Wrapper>
   </section>
+  {
+    relatedPosts.length > 0 && (
+      <section class="">
+        <Wrapper variant="standard" class="py-24">
+          <Text
+            tag="h2"
+            variant="displaySM"
+            class="font-medium text-base-900 "
+          >
+            Related posts
+          </Text>
+          <div class="mt-4  grid grid-cols-1 gap-1 md:grid-cols-2">
+            {relatedPosts.slice(0, 3).map((post) => (
+              <BlogEntry post={post} />
+            ))}
+          </div>
+        </Wrapper>
+      </section>
+    )
+  }
 </BaseLayout>

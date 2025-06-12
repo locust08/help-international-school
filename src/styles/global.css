@@ -1,207 +1,96 @@
 @import "tailwindcss";
-@plugin "@tailwindcss/forms";
 @plugin "@tailwindcss/typography";
+@plugin "@tailwindcss/forms";
 @plugin "tailwind-scrollbar-hide";
-@layer components {
-  
-.prose-styles {
-  @apply prose prose-blockquote:border-l-white prose-a:text-slate-500 hover:prose-a:text-blue-950 prose-headings:font-normal prose-headings:text-blue-950 prose-li:marker:text-slate-500 text-slate-500 prose-code:text-blue-950 prose-blockquote:text-blue-950/70 max-w-3xl  prose-headings:font-display prose-pre:ring-1 prose-pre:ring-white/10  prose-strong:text-blue-950;
-}
-
-}
 @theme {
-/* Typography*/
---font-sans: "Inter", sans-serif;
-  --font-display: "Love Ya Like A Sister", sans-serif;
-  --font-mono: "Azaret Mono", monospace;
+  /* Typography */
+  --font-sans: Inter, sans-serif;
+  --font-display: Space Mono, monospace;
   /* Colors */
-  /* Green Shades */
-  --color-green-50: hsl(120, 29%, 97%);
-  --color-green-100: hsl(120, 32%, 93%);
-  --color-green-200: hsl(120, 29%, 85%);
-  --color-green-300: hsl(118, 27%, 73%);
-  --color-green-400: hsl(120, 24%, 58%);
-  --color-green-500: hsl(120, 25%, 49%);
-  --color-green-600: hsl(120, 26%, 36%);
-  --color-green-700: hsl(120, 25%, 29%);
-  --color-green-800: hsl(120, 22%, 24%);
-  --color-green-900: hsl(123, 22%, 20%);
-  --color-green-950: hsl(120, 29%, 10%);
-
-  /* Pink Shades */
-  --color-pink-50: hsl(324, 33%, 97%);
-  --color-pink-100: hsl(322, 41%, 95%);
-  --color-pink-200: hsl(322, 42%, 90%);
-  --color-pink-300: hsl(322, 42%, 78%);
-  --color-pink-400: hsl(323, 42%, 70%);
-  --color-pink-500: hsl(324, 40%, 60%);
-  --color-pink-600: hsl(328, 35%, 51%);
-  --color-pink-700: hsl(329, 37%, 42%);
-  --color-pink-800: hsl(330, 37%, 35%);
-  --color-pink-900: hsl(331, 34%, 30%);
-  --color-pink-950: hsl(331, 40%, 17%);
-
-  /* Yellow Shades */
-  --color-yellow-50: hsl(49, 80%, 96%);
-  --color-yellow-100: hsl(49, 75%, 89%);
-  --color-yellow-200: hsl(49, 77%, 71%);
-  --color-yellow-300: hsl(47, 77%, 65%);
-  --color-yellow-400: hsl(44, 77%, 56%);
-  --color-yellow-500: hsl(38, 73%, 50%);
-  --color-yellow-600: hsl(32, 76%, 44%);
-  --color-yellow-700: hsl(26, 72%, 37%);
-  --color-yellow-800: hsl(23, 66%, 31%);
-  --color-yellow-900: hsl(22, 61%, 26%);
-  --color-yellow-950: hsl(21, 72%, 14%);
-
-  /* Blue Shades */
-  --color-blue-50: hsl(233, 100%, 97%);
-  --color-blue-100: hsl(234, 100%, 94%);
-  --color-blue-200: hsl(235, 93%, 89%);
-  --color-blue-300: hsl(236, 91%, 82%);
-  --color-blue-400: hsl(242, 88%, 74%);
-  --color-blue-500: hsl(246, 81%, 67%);
-  --color-blue-600: hsl(250, 74%, 60%);
-  --color-blue-700: hsl(252, 56%, 51%);
-  --color-blue-800: hsl(251, 54%, 41%);
-  --color-blue-900: hsl(249, 46%, 34%);
-  --color-blue-950: hsl(250, 45%, 20%)
-
-  /* Shadows */
-  --shadow-small: -3px 3px;
-  --shadow-medium: -5px 5px;
-  --shadow-large: -10px 10px;
-
+ --color-accent-50: oklch(98.3% 0.012 161.87);
+  --color-accent-100: oklch(96.41% 0.021 162.97);
+  --color-accent-200: oklch(92.78% 0.045 161.67);
+  --color-accent-300: oklch(86.86% 0.082 160.53);
+  --color-accent-400: oklch(80.9% 0.119 158.52);
+  --color-accent-500: oklch(75.72% 0.151 156.03);
+  --color-accent-600: oklch(66.99% 0.148 154.7);
+  --color-accent-700: oklch(54.26% 0.118 154.99);
+  --color-accent-800: oklch(40.77% 0.085 155.31);
+  --color-accent-900: oklch(26.37% 0.05 157.06);
+  --color-accent-950: oklch(17.5% 0.026 158.08);
+   --color-violet-50: oklch(97.5% 0.012 301.43);
+  --color-violet-100: oklch(95.15% 0.024 296.18);
+  --color-violet-200: oklch(89.05% 0.055 296.74);
+  --color-violet-300: oklch(81.61% 0.094 295.2);
+  --color-violet-400: oklch(78.05% 0.114 294.54);
+  --color-violet-500: oklch(73.26% 0.14 293.43);
+  --color-violet-600: oklch(68.59% 0.165 292.72);
+  --color-violet-700: oklch(62.86% 0.198 290.59);
+  --color-violet-800: oklch(55.49% 0.236 286.9);
+  --color-violet-900: oklch(46.3% 0.278 276.86);
+  --color-violet-950: oklch(36.62% 0.217 277.6);
+  --color-yellow-50: oklch(97.86% 0.016 79.33);
+  --color-yellow-100: oklch(96.45% 0.029 82.58);
+  --color-yellow-200: oklch(92.18% 0.062 82.08);
+  --color-yellow-300: oklch(87.55% 0.099 81.79);
+  --color-yellow-400: oklch(83.18% 0.13 79.97);
+  --color-yellow-500: oklch(78.88% 0.153 76.48);
+  --color-yellow-600: oklch(72.93% 0.152 73.33);
+  --color-yellow-700: oklch(67.21% 0.14 73.12);
+  --color-yellow-800: oklch(57.64% 0.119 74.45);
+  --color-yellow-900: oklch(46.3% 0.094 75.23);
+  --color-yellow-950: oklch(37.16% 0.074 76.58);
+  --color-blue-50: oklch(97.95% 0.011 225.88);
+  --color-blue-100: oklch(96.48% 0.018 228.94);
+  --color-blue-200: oklch(92.37% 0.039 225.28);
+  --color-blue-300: oklch(88.25% 0.06 227.77);
+  --color-blue-400: oklch(83.74% 0.084 228.12);
+  --color-blue-500: oklch(78.84% 0.108 229.95);
+  --color-blue-600: oklch(73.09% 0.133 233.35);
+  --color-blue-700: oklch(65.96% 0.14 236.78);
+  --color-blue-800: oklch(57.51% 0.121 236.9);
+  --color-blue-900: oklch(45.56% 0.093 235.23);
+  --color-blue-950: oklch(36.2% 0.072 235);
+  --color-rose-50: oklch(96.44% 0.009 17.51);
+  --color-rose-100: oklch(92.86% 0.018 17.57);
+  --color-rose-200: oklch(83.76% 0.04 19.96);
+  --color-rose-300: oklch(72.84% 0.07 21.18);
+  --color-rose-400: oklch(69.48% 0.08 21.29);
+  --color-rose-500: oklch(65.91% 0.092 22.41);
+  --color-rose-600: oklch(60.7% 0.11 22.94);
+  --color-rose-700: oklch(55.53% 0.126 23.84);
+  --color-rose-800: oklch(49.07% 0.11 24.09);
+  --color-rose-900: oklch(38.05% 0.081 23.74);
+  --color-rose-950: oklch(31.81% 0.064 24.13);
+  --color-base-50: oklch(0.985 0 0);
+  --color-base-100: oklch(0.97 0 0);
+  --color-base-200: oklch(0.922 0 0);
+  --color-base-300: oklch(0.87 0 0);
+  --color-base-400: oklch(0.708 0 0);
+  --color-base-500: oklch(0.556 0 0);
+  --color-base-600: oklch(0.439 0 0);
+  --color-base-700: oklch(0.371 0 0);
+  --color-base-800: oklch(0.269 0 0);
+  --color-base-900: oklch(0.205 0 0);
+  --color-base-950: oklch(0.145 0 0);
+ 
+  
 }
-
 @supports (font-variation-settings: normal) {
-  /* Use variable font if supported */
-  :root {
-    font-family: InterVariable, sans-serif;
-  }
-}
-:root {
-  font-family: Inter, sans-serif;
-  font-feature-settings: "liga" 1, "calt" 1,
-    /* Contextual Alternates */ "dlig" 1, /* Discretionary Ligatures */ "ss07" 1,
-    /* fSquare punctuation */ "ss08" 1, /* Square quotes */ "zero" 1,
-    /* Slashed zero */ "tnum" 1, /* Tabular numbers */ "cv03" 1,
-    /* Open six */ "cv04" 1, /* Open nine */ "cv01" 1,
-    /* Alternate one */ "cv09", /* Flat-top three */ "cv02" 1; /* Open 4 */
-  --astro-code-color-text: #1f1e26;
-  --astro-code-background: #fafafa;
-  --astro-code-token-constant: #605d75;
-  --astro-code-token-string: var(--color-green-500);
-  --astro-code-token-comment: #4b485b;
-  --astro-code-token-keyword: var(--color-pink-500);
-  --astro-code-token-parameter: #f1f1f4;
-  --astro-code-token-function: var(--color-blue-600);
-  --astro-code-token-string-expression: var(--color-yellow-400);
-  --astro-code-token-punctuation: var(--color-pink-300);
-  --astro-code-token-link: var(--color-green-500);
-}  
-
-
-
-/* Animations */
-@keyframes marquee {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-100%);
-  }
+  :root { font-family: InterVariable, sans-serif; }
 }
 
-@keyframes marquee2 {
-  0% {
-    transform: translateX(100%);
-  }
-  100% {
-    transform: translateX(0%);
-  }
+code {
+  counter-reset: step;
+  counter-increment: step 0;
+}
+code .line::before {
+  content: counter(step);
+  counter-increment: step;
+  width: 1rem;
+  margin-right: 1.5rem;
+  display: inline-block;
+  text-align: right;
+  color: #999999;
 }
 
-@keyframes scroller {
-  0% {
-    transform: translateY(10em);
-  }
-  100% {
-    transform: translateY(-14em);
-  }
-}
-
-@keyframes scroller2 {
-  0% {
-    transform: translateY(10em);
-  }
-  100% {
-    transform: translateY(-14em);
-  }
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes scroller3 {
-  100% {
-    transform: translateY(-50%);
-  }
-}
-
-@keyframes spin-reverse {
-  to {
-    transform: rotate(-360deg);
-  }
-}
-
-/* Animation classes */
-.marquee {
-  animation: marquee 25s linear infinite;
-}
-
-.marquee2 {
-  animation: marquee2 25s linear infinite;
-}
-
-.scroller3 {
-  animation: scroller3 25s linear infinite;
-}
-
-.spin-slow {
-  animation: spin 4s linear infinite;
-}
-
-.spin-slower {
-  animation: spin 6s linear infinite;
-}
-
-.spin-reverse {
-  animation: spin-reverse 1s linear infinite;
-}
-
-.spin-reverse-slow {
-  animation: spin-reverse 4s linear infinite;
-}
-
-.spin-reverse-slower {
-  animation: spin-reverse 6s linear infinite;
-}
-
-.scroller {
-  animation: scroller 15s linear infinite;
-}
-
-.scroller2 {
-  animation: scroller2 20s linear infinite;
-}
-
-.fade-in {
-  animation: fade-in 0.5s linear forwards;
-}
