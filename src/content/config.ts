@@ -11,7 +11,7 @@ const customers = defineCollection({
     z.object({
       name: z.string(),
       avatar: z.object({
-        url: z.string(),
+        url: image(),
         alt: z.string(),
       }),
       location: z.string().optional(),
