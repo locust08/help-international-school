@@ -18,7 +18,7 @@ const teacher = await getEntry("teachers", frontmatter.teacher);
 const allCourses = await getCollection("courses");
 const relatedCourses = allCourses.filter(
   (c) =>
-    c.slug !== Astro.url.pathname.split("/").filter(Boolean).pop() &&
+    c.id !== Astro.url.pathname.split("/").filter(Boolean).pop() &&
     c.data.tags?.some((tag) => frontmatter.tags?.includes(tag))
 );
 const allLessons = await getCollection("lessons");
@@ -76,7 +76,7 @@ const sidebarSections = frontmatter.sections.map((section) => ({
                   <ul class="space-y-1">
                     {section.lessons.map((lesson) => {
                       const matched = allLessons.find(
-                        (l) => l.slug === lesson.slug
+                        (l) => l.id === lesson.slug
                       );
                       if (!matched) {
                         return (
@@ -85,7 +85,7 @@ const sidebarSections = frontmatter.sections.map((section) => ({
                           </li>
                         );
                       }
-                      const slug = matched.slug.split("/")[1];
+                      const slug = matched.id.split("/")[1];
                       return (
                         <li class="p-4 bg-base-50 grid grid-cols-2 md:grid-cols-3 gap-4">
                           <div class="col-span-2">

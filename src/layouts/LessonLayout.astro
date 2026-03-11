@@ -19,7 +19,7 @@ const sections = course.data.sections.map((section) => ({
   ...section,
   lessons: section.lessons.map((slug) => ({
     slug,
-    isActive: slug === lesson.slug,
+    isActive: slug === lesson.id,
   })),
 }));
 import { getCollection } from "astro:content";
@@ -35,7 +35,7 @@ const allLessons = await getCollection("lessons");
       <div class="w-full text-balance lg:col-span-2">
         <div class="flex flex-col gap-8 md:flex-row md:items-center gap-2">
           <a
-            href={`/courses/${course.slug}`}
+            href={`/courses/${course.id}`}
             class="flex items-center text-sm gap-2 text-base-500 hover:text-accent-600 duration-300"
           >
             <ChevronLeft slot="icon" size="sm" />
@@ -120,7 +120,7 @@ const allLessons = await getCollection("lessons");
                         {section.lessons.map((l) => {
                           const lessonSlug = l.slug.split("/").pop();
                           const matched = allLessons.find(
-                            (lesson) => lesson.slug === l.slug
+                            (lesson) => lesson.id === l.slug
                           );
                           const isLocked = matched?.data.isLocked;
 
@@ -137,7 +137,7 @@ const allLessons = await getCollection("lessons");
                                 </span>
                               ) : (
                                 <a
-                                  href={`/courses/${course.slug}/${lessonSlug}`}
+                                  href={`/courses/${course.id}/${lessonSlug}`}
                                   class="flex items-center justify-between text-xs capitalize text-base-600 font-medium hover:underline gap-2"
                                 >
                                   <span>{lessonSlug.replace(/-/g, " ")}</span>

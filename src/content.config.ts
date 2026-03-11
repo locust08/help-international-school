@@ -1,12 +1,17 @@
-import { defineCollection, z } from "astro:content";
+import { defineCollection } from "astro:content";
+import { z } from "astro/zod";
+import { glob } from "astro/loaders";
+
 const infopages = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/infopages" }),
   schema: z.object({
     page: z.string(),
-    pubDate: z.date(),
+    pubDate: z.coerce.date(),
   }),
 });
 
 const customers = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/customers" }),
   schema: ({ image }) =>
     z.object({
       name: z.string(),
@@ -22,8 +27,8 @@ const customers = defineCollection({
     }),
 });
 
-
 const team = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/team" }),
   schema: ({ image }) =>
     z.object({
       name: z.string(),
@@ -43,11 +48,13 @@ const team = defineCollection({
         .optional(),
     }),
 });
+
 const postsCollection = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/posts" }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      pubDate: z.date(),
+      pubDate: z.coerce.date(),
       description: z.string(),
       team: z.string(),
       image: z.object({
@@ -57,12 +64,14 @@ const postsCollection = defineCollection({
       tags: z.array(z.string()),
     }),
 });
+
 const courses = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/courses" }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
       description: z.string(),
-      pubDate: z.date(),
+      pubDate: z.coerce.date(),
       teacher: z.string(),
       duration: z.string(),
       videoUrl: z.string(),
@@ -85,8 +94,9 @@ const courses = defineCollection({
       isLocked: z.boolean().optional(),
     }),
 });
+
 const lessons = defineCollection({
-  type: "content",
+  loader: glob({ pattern: "**/*.md", base: "./src/content/lessons" }),
   schema: z.object({
     title: z.string(),
     duration: z.string(),
@@ -96,7 +106,9 @@ const lessons = defineCollection({
     isLocked: z.boolean().optional(),
   }),
 });
+
 const teachers = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/teachers" }),
   schema: ({ image }) =>
     z.object({
       name: z.string(),
@@ -116,12 +128,13 @@ const teachers = defineCollection({
         .optional(),
     }),
 });
+
 export const collections = {
-  team: team,
-  courses: courses,
-  lessons: lessons,
-  teachers: teachers,
-  customers: customers,
-  infopages: infopages,
+  team,
+  courses,
+  lessons,
+  teachers,
+  customers,
+  infopages,
   posts: postsCollection,
 };

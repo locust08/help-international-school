@@ -10,7 +10,7 @@ const courses = await Promise.all(
     title: post.data.title,
     pubDate: post.data.pubDate,
     description: post.data.description,
-    slug: post.slug,
+    slug: post.id,
   }))
 );
 ---
@@ -124,7 +124,7 @@ const courses = await Promise.all(
         .slice(0, 5) // Limit results to top 5 matches
         .map(
           (result) => `
-                <a href="/course/course/${result.item.slug}"   class="block p-4 m-1 text-balance  hover:bg-base-100 focus:outline-none focus:ring-2 ring-inset focus:ring-accent-500 duration-300">   
+                <a href="/course/course/${result.item.id}"   class="block p-4 m-1 text-balance  hover:bg-base-100 focus:outline-none focus:ring-2 ring-inset focus:ring-accent-500 duration-300">   
                   <h3 class="text-sm font-medium text-base-800">${result.item.title}</h3>   
                   <p class="mt-2 text-sm text-base-500 ">${result.item.description}</p> 
                 </a>
