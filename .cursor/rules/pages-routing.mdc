@@ -1,0 +1,16 @@
+---
+description: Enlightr src/pages—routing, getStaticPaths, layouts
+globs: src/pages/**/*
+alwaysApply: false
+---
+
+# Pages & routing (Enlightr)
+
+- **File-based routing:** Routes mirror `src/pages/`. Dynamic routes use `[param]`, `[...slug]`, or nested folders (e.g. `courses/[course]/[lesson].astro`).
+- **Content-driven paths:** For `getStaticPaths`, match **`params`** to how the URL is defined:
+  - **`posts`:** `params.slug` = `entry.id` from `src/pages/blog/posts/[...slug].astro`
+  - **`infopages`:** `/infopages/{slug}` — `page.id` is the filename stem
+  - **`team` / `teachers` / `customers`:** same `slug: page.id` pattern as infopages-style detail pages
+  - **`lessons`:** split `lesson.id` on `/` into `course` and `lesson` params (`src/pages/courses/[course]/[lesson].astro`)
+- **Layouts:** Pass collection data into the appropriate layout (`BlogLayout frontmatter={entry.data}`, `LessonLayout` with `course` + `lesson` objects, etc.); avoid bypassing layouts without a good reason.
+- **RSS:** `src/pages/rss.xml.js` exists at `/rss.xml`; it glob-imports `./blog/*.{md,mdx}` under `src/pages/`. Blog markdown in this theme lives in `src/content/posts/` — if editing the feed, align implementation with the actual source of posts.

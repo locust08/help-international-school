@@ -1,0 +1,12 @@
+---
+description: Coordinated edits—astro.config.mjs and src/content.config.ts for Enlightr
+globs: astro.config.mjs,astro.config.ts,src/content.config.ts
+alwaysApply: false
+---
+
+# Astro config + content config (Enlightr)
+
+- **`astro.config.mjs`:** Defines `site`, Vite plugin `@tailwindcss/vite`, `markdown` / `shikiConfig`, and integrations `@astrojs/sitemap` and `@astrojs/mdx`. Do not add integrations or npm packages that are not listed in `package.json`.
+- **`src/content.config.ts`:** Defines all collections and Zod schemas. Changes here affect every consumer in `src/pages/` and layouts; update routes and components when renaming collections or fields.
+- **Coordinate when:** `site` URL changes (sitemap, RSS `context.site`, canonical URLs in SEO), or when adding/removing/renaming collections (new `getCollection` keys, new folders under `src/content/`).
+- **Tailwind v4:** Theme extensions and plugins are primarily in `src/styles/global.css` (`@import "tailwindcss"`, `@theme`, `@plugin`); keep that in mind if expecting `tailwind.config` — it is **not present** in this repo.

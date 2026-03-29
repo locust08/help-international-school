@@ -1,0 +1,14 @@
+---
+description: Global conventions for Enlightr (Lexington Themes Astro template)—imports, fundations folder, minimal diffs
+alwaysApply: true
+---
+
+# Enlightr + Lexington Themes — global
+
+- **Package:** `@lexington/enlightr`. This repo is a single theme; do not assume other Lexington repos or URLs beyond what exists in `package.json`, `README.md`, and `astro.config.mjs`.
+- **Imports:** Use the `@/` alias (`tsconfig.json` maps `@/*` → `src/*`), e.g. `@/layouts/BaseLayout.astro`, `@/components/fundations/...`.
+- **Folder spelling:** The shared UI layer lives under `src/components/fundations/` (not “foundations”). **Never rename** this directory; update imports everywhere if paths change.
+- **Layouts:** Prefer existing layouts (`BaseLayout`, `BlogLayout`, `CourseLayout`, `LessonLayout`, `TeamLayout`, `TeachersLayout`, `CustomersLayout`, `InfoPagesLayout`) instead of duplicating head/nav/footer markup.
+- **SEO package:** `@lexingtonthemes/seo` is used from `src/components/fundations/head/Seo.astro`; keep usage aligned with that component when changing meta behavior.
+- **Changes:** Keep diffs small and consistent with surrounding files. Avoid drive-by refactors, new dependencies not backed by `package.json`, or inventing features not present in the codebase.
+- **External pointers:** For Lexington docs/support/changelog, follow link patterns in the root `README.md`.

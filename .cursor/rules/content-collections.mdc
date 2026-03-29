@@ -1,0 +1,16 @@
+---
+description: Enlightr content collections—schemas in content.config.ts, frontmatter, image() paths
+globs:
+  - src/content/**
+  - src/content.config.ts
+alwaysApply: false
+---
+
+# Content collections (Enlightr)
+
+- **Single source of truth:** `src/content.config.ts` — collections use `defineCollection`, `glob` loaders, and `z` from `astro/zod`. Export names: `team`, `courses`, `lessons`, `teachers`, `customers`, `infopages`, `posts`.
+- **Do not break `image()`:** For `customers`, `team`, `posts`, `courses`, and `teachers`, image fields use `image()` in the schema. Keep `image.url` / `image.alt` shape; follow existing entries (paths like `/src/images/...` under `src/images/`).
+- **`lessons` ↔ `courses`:** Lesson markdown must sit under `src/content/lessons/<folder>/<file>.md`. The lesson’s `course` frontmatter must match the **`courses` entry id** (e.g. course file `astro-fundamentals.md` → `course: "astro-fundamentals"`). Course `sections[].lessons` entries must match lesson **ids** such as `astro-fundamentals/what-is-astro`.
+- **`posts.team`:** String id of a `team` member (e.g. `david-lee`), not a display name—see `src/content/posts/1.md` and `src/content/team/`.
+- **Schema discipline:** Adding or renaming Zod fields requires updating every page/layout that calls `getCollection`/`entry.data` for that collection (blog, course, lesson, etc.).
+- **Templates:** Copy real entries as templates — e.g. `src/content/courses/astro-fundamentals.md`, `src/content/lessons/astro-fundamentals/what-is-astro.md`, `src/content/posts/1.md`, `src/content/infopages/privacy.md`.
