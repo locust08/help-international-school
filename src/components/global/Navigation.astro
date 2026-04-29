@@ -1,28 +1,11 @@
 ---
 // Fundations
-import Logo from "@/components/assets/Logo.astro";
 import Button from "@/components/fundations/elements/Button.astro";
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
 // Icons
 import X from "@/components/fundations/icons/X.astro";
-const navigationLinks = [
-  {
-    title: "Overview",
-    href: "/system/overview",
-  },
-  {
-    title: "Pricing",
-    href: "/pricing",
-  },
-  {
-    title: "Buy Enlightr",
-    href: "https://buy.polar.sh/polar_cl_6UyhEnvG2ysaBiPi7GzTx6qgLB8Z8nw-EC1CBpAoPlo",
-  },
-  {
-    title: "Sign in",
-    href: "/forms/sign-in",
-  },
-];
+import { navigation, siteSettings } from "@/data/site";
+const navigationLinks = navigation;
 ---
 
 <div id="nav-wrapper" class="fixed inset-x-0 top-0 w-full mx-auto z-51 ">
@@ -37,8 +20,8 @@ const navigationLinks = [
           class="flex items-center gap-2 font-display uppercase font-medium"
         >
           <span class="sr-only">Go to homepage</span>
-          <Logo class="h-4 text-base-900" />
-          <span>Enlightr®</span>
+          <img src="/images/his-logo.png" alt="HELP International School logo" class="h-10 w-auto" />
+          <span class="hidden sm:inline">{siteSettings.shortName}</span>
         </a>
         <Button
           iconOnly
@@ -90,7 +73,7 @@ const navigationLinks = [
         >
           <a href="/" class="md:hidden">
             <span class="sr-only">Go to homepage</span>
-            <Logo class="h-8 text-base-900" />
+            <img src="/images/his-logo.png" alt="HELP International School logo" class="h-12 w-auto" />
           </a>
           <div
             class="relative flex flex-col justify-center mt-12 gap-2 md:gap-4 md:flex-row md:ml-auto md:mt-0"
@@ -107,8 +90,8 @@ const navigationLinks = [
             }
           </div>
 
-          <Button isLink={true} size="xs" variant="default" href="/pricing">
-            Get started
+          <Button isLink={true} size="xs" variant="default" href="/contact">
+            Enquire now
           </Button>
         </div>
       </nav>

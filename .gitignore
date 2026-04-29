@@ -19,6 +19,7 @@ pnpm-debug.log*
 
 # VS Code settings
 .vscode/
+.codex/
 
 # Git-specific files
 .git/

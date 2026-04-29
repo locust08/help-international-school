@@ -1,0 +1,22 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageBlocks from "@/components/migration/PageBlocks.astro";
+import PageHero from "@/components/migration/PageHero.astro";
+import { pages, siteSettings } from "@/data/site";
+import { getMigratedPage } from "@/lib/payload";
+
+export function getStaticPaths() {
+  return pages
+    .filter((page) => page.path !== "/")
+    .map((page) => ({ params: { slug: page.slug } }));
+}
+
+const { slug } = Astro.params;
+const page = await getMigratedPage(slug);
+const canonical = `${siteSettings.productionUrl}${page.path}`;
+---
+
+<BaseLayout seo={{ title: page.title, description: page.description, canonical }}>
+  <PageHero hero={page.hero} />
+  <PageBlocks page={page} />
+</BaseLayout>

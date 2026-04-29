@@ -1,52 +1,36 @@
 ---
 // Assets
-import Logo from "@/components/assets/Logo.astro";
 // Fundatons
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import { navigation, siteSettings } from "@/data/site";
 const footerLinks = [
   {
     heading: "Navigation",
+    links: navigation.map((item) => ({ label: item.title, href: item.href })),
+  },
+  {
+    heading: "Admissions",
     links: [
-      { label: "Overview", href: "/system/overview" },
-      { label: "Buttons", href: "/system/buttons" },
-      { label: "Links", href: "/system/links" },
-      { label: "Colors", href: "/system/colors" },
-      { label: "Typography", href: "/system/typography" },
+      { label: "How to apply", href: "/admissions" },
+      { label: "FAQ", href: "/faq" },
+      { label: "WhatsApp", href: siteSettings.whatsapp },
     ],
   },
   {
-    heading: "Stay updated",
+    heading: "Programmes",
     links: [
-      {
-        label: "License",
-        href: "https://www.lexingtonthemes.com/legal/license",
-      },
-      {
-        label: "Documentation",
-        href: "https://www.lexingtonthemes.com/documentation",
-      },
+      { label: "Preschool", href: "/curriculum" },
+      { label: "Primary", href: "/curriculum" },
+      { label: "Secondary", href: "/curriculum" },
+      { label: "Sixth Form", href: "/curriculum" },
     ],
   },
   {
-    heading: "Socials",
+    heading: "Contact",
     links: [
-      {
-        label: "@lexingtonthemes",
-        href: "https://twitter.com/lexingtonthemes",
-      },
-      {
-        label: "@Mike_Andreuzza",
-        href: "https://twitter.com/Mike_Andreuzza",
-      },
-    ],
-  },
-  {
-    heading: "More Themes",
-    links: [
-      {
-        label: "Lexington Themes",
-        href: "https://lexingtonthemes.com/",
-      },
+      { label: siteSettings.phone, href: "tel:+60378097000" },
+      { label: siteSettings.email, href: `mailto:${siteSettings.email}` },
+      { label: "Privacy Policy", href: "/privacy-policy" },
     ],
   },
 ];
@@ -58,12 +42,12 @@ const footerLinks = [
       <div class="text-base-900">
         <a href="/" class="flex items-center gap-2">
           <span class="sr-only">Go to homepage</span>
-          <Logo class="h-4 text-base-900" />
-          <span>Enlightr</span>
+          <img src="/images/his-logo.png" alt="HELP International School logo" class="h-10 w-auto" />
         </a>
         <p class="mt-4 text-sm font-normal text-base-500 text-balance">
-          Premium multipage themes crafted with Astro and Tailwind CSS
+          {siteSettings.tagline}. A member of the HELP Group of Schools.
         </p>
+        <p class="mt-4 text-xs text-base-500">{siteSettings.address}</p>
       </div>
       <div class="md:grid md:grid-cols-2 xl:grid-cols-4 md:gap-8 xl:col-span-2">
         {
@@ -74,8 +58,8 @@ const footerLinks = [
                 {section.links.map((link) => (
                   <li>
                     <a
-                      title="Button to your page"
-                      aria-label="your label"
+                      title={link.label}
+                      aria-label={link.label}
                       href={link.href}
                       class="hover:text-base-900 "
                     >

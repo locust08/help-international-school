@@ -5,23 +5,20 @@ import BaseHead from "@/components/fundations/head/BaseHead.astro";
 // Components
 import Footer from "@/components/global/Footer.astro";
 import Navigation from "@/components/global/Navigation.astro";
-// Components
-import CoursesSearch from "@/components/courses/CoursesSearch.astro";
 // Hides nav and footer on selected screens by passing
 // the hideNav and hideFooter props
 // <BaseLayout hideNav={true} hideFooter={true}>
-const { hideNav = false, hideFooter = false } = Astro.props;
+const { hideNav = false, hideFooter = false, seo } = Astro.props;
 ---
 <html
   lang="en"
   class="scroll-smooth selection:bg-base-100 selection:text-accent-500"
 >
   <head>
-    <BaseHead />
+    <BaseHead seo={seo} />
   </head>
   <body class="relative flex flex-col bg-white min-h-svh">
     {!hideNav && <Navigation />}
-    <div class="fixed z-50 bottom-5 right-5"><CoursesSearch /></div>
     <main class="grow">
       <slot />
     </main>

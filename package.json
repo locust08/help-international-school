@@ -7,6 +7,9 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
+    "payload:build": "cd cms && pnpm run build",
+    "payload:dev": "cd cms && pnpm run dev",
+    "payload:seed": "cd cms && pnpm run seed",
     "preview": "astro preview",
     "astro": "astro"
   },

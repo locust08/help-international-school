@@ -1,0 +1,253 @@
+---
+import Kicker from "@/components/assets/Kicker.astro";
+import Button from "@/components/fundations/elements/Button.astro";
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import { programs, siteSettings } from "@/data/site";
+
+const { page } = Astro.props;
+const inquiryAction = `${import.meta.env.PUBLIC_PAYLOAD_API_URL ?? siteSettings.cmsUrl}/api/inquiries`;
+---
+
+{
+  page.sections?.map((section) => {
+    if (section.type === "text") {
+      return (
+        <section>
+          <Wrapper variant="standard" class="py-12">
+            <div class="max-w-3xl mx-auto">
+              <Kicker number={section.kicker} text={section.label} colorClass="text-accent-600" />
+              <Text tag="h2" variant="displaySM" class="text-accent-950 uppercase font-display font-medium mt-12">
+                {section.heading}
+              </Text>
+              <Text tag="p" variant="textBase" class="text-base-600 mt-6 leading-8">
+                {section.body}
+              </Text>
+            </div>
+          </Wrapper>
+        </section>
+      );
+    }
+
+    if (section.type === "features") {
+      return (
+        <section>
+          <Wrapper variant="standard" class="py-8">
+            <div class="p-8 lg:p-20 bg-accent-100">
+              <div class="grid gap-8 grid-cols-1 lg:grid-cols-3 lg:items-start">
+                <div class="text-balance lg:sticky lg:top-24">
+                  <Kicker number={section.kicker} text={section.label} colorClass="text-base-900" />
+                  <Text tag="h2" variant="textXL" class="text-accent-950 font-display font-medium mt-12">
+                    {section.heading}
+                  </Text>
+                  <Text tag="p" variant="textSM" class="mt-4 text-base-700">
+                    {section.body}
+                  </Text>
+                </div>
+                <div class="grid gap-8 lg:col-span-2 sm:grid-cols-2">
+                  {section.items?.map((item) => (
+                    <article class="border-t border-accent-300 pt-6">
+                      <Text tag="h3" variant="textLG" class="text-base-900 font-display">
+                        {item.title}
+                      </Text>
+                      <Text tag="p" variant="textSM" class="mt-3 text-base-700">
+                        {item.text}
+                      </Text>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </Wrapper>
+        </section>
+      );
+    }
+
+    if (section.type === "programs") {
+      return (
+        <section>
+          <Wrapper variant="standard" class="py-12">
+            <div class="grid grid-cols-1 gap-8 lg:grid-cols-3 lg:items-end">
+              <div class="lg:col-span-2">
+                <Kicker number={section.kicker} text={section.label} colorClass="text-accent-600" />
+                <Text tag="h2" variant="displaySM" class="text-accent-950 uppercase font-display font-medium mt-12">
+                  {section.heading}
+                </Text>
+                <Text tag="p" variant="textSM" class="mt-3 text-base-600">
+                  {section.body}
+                </Text>
+              </div>
+              <Button isLink={true} size="sm" variant="accent" href="/contact" class="w-fit lg:ml-auto">
+                Enquire now
+              </Button>
+            </div>
+            <div class="mt-12 grid grid-cols-1 gap-3 md:grid-cols-2">
+              {programs.map((program) => (
+                <article class="bg-base-50 overflow-hidden">
+                  <img src={program.image} alt={program.title + " at HELP International School"} loading="lazy" class="h-72 w-full object-cover" />
+                  <div class="p-8">
+                    <Text tag="h3" variant="textXL" class="font-display text-accent-950">
+                      {program.title}
+                    </Text>
+                    <Text tag="p" variant="textSM" class="mt-3 text-base-600">
+                      {program.summary}
+                    </Text>
+                    <ul class="mt-6 space-y-3 text-sm text-base-700">
+                      {program.details.map((detail) => <li>{detail}</li>)}
+                    </ul>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </Wrapper>
+        </section>
+      );
+    }
+
+    if (section.type === "stats") {
+      return (
+        <section>
+          <Wrapper variant="standard" class="py-12">
+            <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+              {section.items?.map((item) => (
+                <div class="flex flex-col p-8 gap-24 bg-base-50">
+                  <Text tag="p" variant="displayLG" class="font-display italic text-accent-950">
+                    {item.value}
+                  </Text>
+                  <Text tag="h3" variant="textBase" class="text-right text-base-500">
+                    {item.label}
+                  </Text>
+                </div>
+              ))}
+            </div>
+          </Wrapper>
+        </section>
+      );
+    }
+
+    if (section.type === "logos") {
+      return (
+        <section>
+          <Wrapper variant="standard" class="py-12">
+            <Kicker number={section.kicker} text={section.label} colorClass="text-blue-700" />
+            <Text tag="h2" variant="textXL" class="text-accent-950 font-display font-medium mt-12">
+              {section.heading}
+            </Text>
+            <div class="mt-10 grid grid-cols-2 gap-3 md:grid-cols-5">
+              {section.images?.map((image) => (
+                <div class="bg-white border border-base-200 p-6 flex items-center justify-center min-h-28">
+                  <img src={image.src} alt={image.alt} loading="lazy" class="max-h-16 object-contain" />
+                </div>
+              ))}
+            </div>
+          </Wrapper>
+        </section>
+      );
+    }
+
+    if (section.type === "faq") {
+      return (
+        <section>
+          <Wrapper variant="standard" class="py-12">
+            <div class="divide-y divide-base-200">
+              {section.items?.map((item) => (
+                <article class="grid grid-cols-1 gap-4 py-8 lg:grid-cols-3">
+                  <Text tag="h2" variant="textLG" class="font-display text-accent-950">
+                    {item.question}
+                  </Text>
+                  <Text tag="p" variant="textBase" class="lg:col-span-2 text-base-600">
+                    {item.answer}
+                  </Text>
+                </article>
+              ))}
+            </div>
+          </Wrapper>
+        </section>
+      );
+    }
+
+    if (section.type === "contact") {
+      return (
+        <section>
+          <Wrapper variant="standard" class="py-12">
+            <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
+              <div class="bg-accent-100 p-8 lg:p-12">
+                <Text tag="h2" variant="textXL" class="font-display text-accent-950">
+                  Admissions and general enquiries
+                </Text>
+                <dl class="mt-8 space-y-5 text-sm text-base-700">
+                  <div><dt class="font-semibold text-base-900">Phone</dt><dd>{siteSettings.phone}</dd></div>
+                  <div><dt class="font-semibold text-base-900">Admissions WhatsApp</dt><dd>+6016-668 0549 / +6010-668 0647</dd></div>
+                  <div><dt class="font-semibold text-base-900">Email</dt><dd>{siteSettings.email}</dd></div>
+                  <div><dt class="font-semibold text-base-900">Address</dt><dd>{siteSettings.address}</dd></div>
+                  <div><dt class="font-semibold text-base-900">Office hours</dt><dd>{siteSettings.officeHours}</dd></div>
+                </dl>
+              </div>
+              <form data-inquiry-form action={inquiryAction} class="bg-base-50 p-8 lg:p-12">
+                <input type="hidden" name="sourcePage" value={page.path} />
+                <input type="hidden" name="utm_source" />
+                <input type="hidden" name="utm_medium" />
+                <input type="hidden" name="utm_campaign" />
+                <input type="hidden" name="utm_term" />
+                <input type="hidden" name="utm_content" />
+                <input type="hidden" name="gclid" />
+                <input type="hidden" name="gbraid" />
+                <input type="hidden" name="wbraid" />
+                <input type="hidden" name="fbclid" />
+                <input type="hidden" name="msclkid" />
+                <input type="hidden" name="ttclid" />
+                <label class="block text-sm text-base-700">Name<input required name="name" class="mt-2 w-full border-base-200" /></label>
+                <label class="mt-5 block text-sm text-base-700">Email<input required type="email" name="email" class="mt-2 w-full border-base-200" /></label>
+                <label class="mt-5 block text-sm text-base-700">Phone<input name="phone" class="mt-2 w-full border-base-200" /></label>
+                <label class="mt-5 block text-sm text-base-700">Message<textarea required name="message" rows="5" class="mt-2 w-full border-base-200"></textarea></label>
+                <Button size="sm" variant="default" class="mt-6">Send enquiry</Button>
+              </form>
+            </div>
+            <script>
+              const params = new URLSearchParams(window.location.search);
+              document.querySelectorAll("input[type='hidden']").forEach((input) => {
+                const field = input instanceof HTMLInputElement ? input : null;
+                if (field && params.has(field.name)) field.value = params.get(field.name) || "";
+              });
+              document.querySelector("[data-inquiry-form]")?.addEventListener("submit", async (event) => {
+                event.preventDefault();
+                const form = event.currentTarget;
+                if (!(form instanceof HTMLFormElement)) return;
+                const data = Object.fromEntries(new FormData(form).entries());
+                const response = await fetch(form.action, {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify(data),
+                });
+                if (response.ok) window.location.href = "/contact?submitted=true";
+                else alert("Sorry, the enquiry could not be sent. Please contact admissions by phone or WhatsApp.");
+              });
+            </script>
+          </Wrapper>
+        </section>
+      );
+    }
+
+    if (section.type === "cta") {
+      return (
+        <section>
+          <Wrapper variant="standard" class="py-12">
+            <div class="bg-blue-100 p-8 lg:p-16 grid gap-8 lg:grid-cols-3 lg:items-end">
+              <div class="lg:col-span-2">
+                <Text tag="h2" variant="textXL" class="font-display text-accent-950">
+                  {section.heading}
+                </Text>
+                <Text tag="p" variant="textSM" class="mt-3 text-base-700">
+                  {section.body}
+                </Text>
+              </div>
+              <Button isLink={true} size="sm" variant="default" href={section.cta.href} class="w-fit lg:ml-auto">
+                {section.cta.label}
+              </Button>
+            </div>
+          </Wrapper>
+        </section>
+      );
+    }
+  })
+}
